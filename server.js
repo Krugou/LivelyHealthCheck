@@ -1,6 +1,5 @@
 const express = require('express');
 const next = require('next');
-const fetch = require('node-fetch');
 const fs = require('fs');
 const path = require('path');
 
@@ -67,7 +66,7 @@ class HealthCheckService {
     try {
       const response = await fetch(url, {
         method: 'GET',
-        timeout: 10000,
+        signal: AbortSignal.timeout(10000),
       });
       const endTime = Date.now();
       const responseTime = endTime - startTime;

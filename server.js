@@ -251,7 +251,7 @@ app.prepare().then(() => {
   });
 
   // Handle all other routes with Next.js
-  server.get('*', (req, res) => {
+  server.get('/{*splat}', (req, res) => {
     return handle(req, res);
   });
 
